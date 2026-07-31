@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dra. Mirella Olivares · Médica Cirujana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --oliva:       #6B7C47;
+      --oliva-dark:  #4A5538;
+      --navy:        #1B2E4B;
+      --rosa:        #D4A5A5;
+      --crema:       #F7F2EE;
+      --crema-dark:  #EDE8DE;
+      --text:        #1B2E4B;
+      --text-soft:   #5a6a7a;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--crema); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.7; }
+
+    /* HERO */
+    .hero { background: var(--crema); padding: 52px 24px 44px; text-align: center; border-bottom: 1px solid var(--crema-dark); }
+    .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 8px; }
+    .logo-name { text-align: left; }
+    .logo-name .dra,
+    .logo-name .apellido {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--oliva);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      display: block;
+      text-transform: uppercase;
+    }
+    .logo-name .especialidad { font-size: 10px; letter-spacing: 3px; color: var(--rosa); text-transform: uppercase; display: block; margin-top: 6px; }
+    .hero-tagline { font-size: 13px; color: var(--text-soft); letter-spacing: 0.5px; margin-top: 6px; }
+
+    /* CTA BAR */
+    .cta-bar { background: var(--oliva); padding: 14px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-bar span { color: #F7F2EE; font-size: 13px; letter-spacing: 0.5px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 6px; background: #F7F2EE; color: var(--oliva-dark); font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 100px; text-decoration: none; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.85; }
+
+    /* SOBRE */
+    .sobre { padding: 48px 24px; max-width: 620px; margin: 0 auto; text-align: center; }
+    .section-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--rosa); margin-bottom: 10px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--navy); margin-bottom: 14px; line-height: 1.3; }
+    .section-body { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+    /* SERVICIOS */
+    .servicios { background: var(--crema-dark); padding: 52px 24px; }
+    .servicios-inner { max-width: 740px; margin: 0 auto; }
+    .servicios-header { text-align: center; margin-bottom: 32px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card { background: var(--crema); border-radius: 14px; padding: 20px 18px; border: 0.5px solid rgba(107,124,71,0.2); display: flex; gap: 14px; align-items: flex-start; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(27,46,75,0.08); }
+    .card-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--oliva); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+    .card-content { flex: 1; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+    .card-price { font-size: 13px; font-weight: 500; color: var(--oliva); margin-top: 7px; }
+
+    /* CONTACTO */
+    .contacto { background: var(--navy); padding: 52px 24px; text-align: center; }
+    .contacto .section-title { color: #F7F2EE; }
+    .contacto-grid { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 24px auto 0; }
+    .contacto-item { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px 18px; text-decoration: none; transition: background 0.2s; }
+    .contacto-item:hover { background: rgba(255,255,255,0.1); }
+    .contacto-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--oliva); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .contacto-label { font-size: 10px; color: var(--rosa); letter-spacing: 1px; text-transform: uppercase; display: block; }
+    .contacto-value { font-size: 14px; color: #F7F2EE; font-weight: 400; }
+
+    /* FOOTER */
+    footer { background: var(--oliva-dark); padding: 20px 24px; text-align: center; }
+    footer p { font-size: 11px; color: rgba(247,242,238,0.5); letter-spacing: 0.5px; }
+    footer span { color: var(--rosa); }
+
+    @media (max-width: 480px) {
+      .logo-name .dra, .logo-name .apellido { font-size: 26px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-wrap">
+    <svg width="58" height="72" viewBox="0 0 72 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="36" cy="42" rx="26" ry="38" fill="#6B7C47" transform="rotate(-12 36 42)"/>
+      <ellipse cx="36" cy="42" rx="16" ry="26" fill="#EDE8DE" transform="rotate(-12 36 42)"/>
+      <path d="M20 58 L26 58 L30 50 L34 56 L38 44 L42 56 L46 50 L50 58 L56 58"
+            fill="none" stroke="#D4A5A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="logo-name">
+      <span class="dra">DRA</span>
+      <span class="apellido">MIRELLA</span>
+      <span class="apellido">OLIVARES</span>
+      <span class="especialidad">Médica Cirujana · CMP 115288</span>
+    </div>
+  </div>
+  <p class="hero-tagline">Consultas presenciales y virtuales · Piura, Perú</p>
+</section>
+
+<!-- CTA BAR -->
+<div class="cta-bar">
+  <span>¿Lista para agendar tu consulta?</span>
+  <a class="cta-btn" href="https://wa.me/51951649484?text=Hola%20Dra.%20Olivares%2C%20quisiera%20agendar%20una%20consulta" target="_blank">
+    💬 Escribir por WhatsApp
+  </a>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <p class="section-eyebrow">Sobre mí</p>
+  <h2 class="section-title">Medicina con propósito y cercanía</h2>
+  <p class="section-body">
+    Médica Cirujana colegiada en el Colegio Médico de Piura y habilitada (CMP 115288).<br>
+    Atiendo con compromiso real, escucha activa y un enfoque centrado en el paciente.
+  </p>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios">
+  <div class="servicios-inner">
+    <div class="servicios-header">
+      <p class="section-eyebrow">Lo que ofrezco</p>
+      <h2 class="section-title">Procedimientos y servicios</h2>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">🩺</div>
+        <div class="card-content">
+          <p class="card-title">Consulta médica general</p>
+          <p class="card-desc">Atención integral, diagnóstico y tratamiento para adultos y niños.</p>
+          <p class="card-price">S/ 50</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <div class="card-content">
+          <p class="card-title">Consulta de seguimiento</p>
+          <p class="card-desc">Control y seguimiento de pacientes en tratamiento.</p>
+          <p class="card-price">Desde S/ 20</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🖥️</div>
+        <div class="card-content">
+          <p class="card-title">Teleconsulta / Virtual</p>
+          <p class="card-desc">Consulta por videollamada o WhatsApp desde donde estés.</p>
+          <p class="card-price">S/ 25</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧵</div>
+        <div class="card-content">
+          <p class="card-title">Sutura de heridas</p>
+          <p class="card-desc">Cierre de heridas con anestesia local e insumos incluidos.</p>
+          <p class="card-price">Desde S/ 80</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🩹</div>
+        <div class="card-content">
+          <p class="card-title">Curación de heridas</p>
+          <p class="card-desc">Limpieza y curación simple o compleja con seguimiento.</p>
+          <p class="card-price">Desde S/ 50</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💉</div>
+        <div class="card-content">
+          <p class="card-title">Drenaje de absceso</p>
+          <p class="card-desc">Drenaje superficial con anestesia local incluida.</p>
+          <p class="card-price">Desde S/ 90</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✂️</div>
+        <div class="card-content">
+          <p class="card-title">Exéresis de lipoma</p>
+          <p class="card-desc">Extirpación quirúrgica de lipomas pequeños y medianos.</p>
+          <p class="card-price">Desde S/ 150</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">👂</div>
+        <div class="card-content">
+          <p class="card-title">Otoscopía y lavado de oídos</p>
+          <p class="card-desc">Revisión del oído, retiro de tapón o cuerpo extraño.</p>
+          <p class="card-price">Desde S/ 50</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <div class="card-content">
+          <p class="card-title">Extracción cuerpo extraño en piel</p>
+          <p class="card-desc">Retiro superficial con anestesia local incluida.</p>
+          <p class="card-price">Desde S/ 50</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🫧</div>
+        <div class="card-content">
+          <p class="card-title">Lobuloplastia</p>
+          <p class="card-desc">Reparación estética del lóbulo de la oreja.</p>
+          <p class="card-price">Desde S/ 90</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <div class="card-content">
+          <p class="card-title">Inyectología</p>
+          <p class="card-desc">Aplicación de medicamentos IV, IM o SC por indicación médica.</p>
+          <p class="card-price">Desde S/ 20</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-content">
+          <p class="card-title">Certificado médico</p>
+          <p class="card-desc">Certificado de buena salud · Certificado por enfermedad · Descanso médico con o sin formato del CMP.</p>
+          <p class="card-price">Desde S/ 30</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto">
+  <p class="section-eyebrow" style="color:var(--rosa);">Agenda tu cita</p>
+  <h2 class="section-title">¿Cómo contactarme?</h2>
+  <div class="contacto-grid">
+
+    <a class="contacto-item" href="https://wa.me/51951649484?text=Hola%20Dra.%20Olivares%2C%20quisiera%20agendar%20una%20consulta" target="_blank">
+      <div class="contacto-icon">💬</div>
+      <div>
+        <span class="contacto-label">WhatsApp</span>
+        <span class="contacto-value">+51 951 649 484</span>
+      </div>
+    </a>
+
+    <a class="contacto-item" href="mailto:draolivaresmirella@gmail.com">
+      <div class="contacto-icon">✉️</div>
+      <div>
+        <span class="contacto-label">Correo</span>
+        <span class="contacto-value">draolivaresmirella@gmail.com</span>
+      </div>
+    </a>
+
+    <a class="contacto-item" href="https://linkedin.com/in/mirellaolivares" target="_blank">
+      <div class="contacto-icon">💼</div>
+      <div>
+        <span class="contacto-label">LinkedIn</span>
+        <span class="contacto-value">@mirellaolivares</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Dra. Mirella Olivares · CMP 115288 · Médica Cirujana<br>
+  Hecho con <span>♥</span> para cada paciente</p>
+</footer>
+
+</body>
+</html>
